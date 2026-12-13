@@ -1,12 +1,12 @@
-"""Checks the web screen theme in the sibling lupa-server repository.
+"""Checks the web screen theme in lupa-server.
 
-The web screen (app.css, app.js, index.html) lives in lupa-server; this repository only holds
-the checks that run all parts together. The screen must follow the system light/dark setting
-(prefers-color-scheme), let the person override it with a switch that is remembered, and keep
-every text colour at a contrast of at least 4.5 against the backgrounds it is used on, in both
-themes. Run from anywhere: python3 scripts/check-web-theme.py
-Set LUPA_WORKSPACE to the folder holding lupa-server if it is not next to this repository.
-"""
+The web screen (app.css, app.js, index.html) lives in lupa-server. This script sits in
+lupa-server at scripts/check-web-theme.py, next to the files it reads, and a copy is kept in
+the lupa workspace repository for the cross-repository check. The screen must follow the system
+light/dark setting (prefers-color-scheme), let the person override it with a switch that is
+remembered, and keep every text colour at a contrast of at least 4.5 against the backgrounds
+it is used on, in both themes. Run from anywhere: python3 scripts/check-web-theme.py
+Set LUPA_WORKSPACE to the folder holding lupa-server if it is not next to this repository."""
 import os
 import re
 import sys
@@ -53,13 +53,17 @@ def block_after(css, selector):
 
 
 def web_dir():
+    here = Path(__file__).resolve().parents[1] / "src/main/resources/dev/lupa/server/web"
+    if here.is_dir():
+        return here
     workspace = Path(os.environ.get("LUPA_WORKSPACE", Path(__file__).resolve().parents[2]))
-    found = workspace / "lupa-server" / "src/main/resources/dev/lupa/server/web"
-    if not found.is_dir():
-        raise AssertionError(
-            "web screen not found at %s (clone lupa-server next to this repository, "
-            "see scripts/workspace.sh, or set LUPA_WORKSPACE)" % found)
-    return found
+    for found in (workspace / "lupa-server" / "src/main/resources/dev/lupa/server/web",
+                  workspace / "src/main/resources/dev/lupa/server/web"):
+        if found.is_dir():
+            return found
+    raise AssertionError(
+        "web screen not found at %s (run from the lupa-server repository, clone it next to "
+        "this repository, or set LUPA_WORKSPACE)" % here)
 
 
 def main():

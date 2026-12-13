@@ -13,19 +13,9 @@ for artifact in asm asm-tree asm-commons; do
   jar_file="$LIB_DIR/$artifact-$ASM_VERSION.jar"
   if [ ! -f "$jar_file" ]; then
     echo "downloading $artifact $ASM_VERSION"
-    path="org/ow2/asm/$artifact/$ASM_VERSION/$artifact-$ASM_VERSION.jar"
-    # Maven Central answers 429 when many runners share an address: try each host with backoff.
-    for base in https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2; do
-      if curl -fsSL --connect-timeout 10 --retry 5 --retry-delay 5 --retry-max-time 60 --retry-all-errors \
-        -o "$jar_file.tmp" "$base/$path"; then
-        mv "$jar_file.tmp" "$jar_file"
-        break
-      fi
-    done
-    if [ ! -f "$jar_file" ]; then
-      echo "FAILED: could not download $artifact $ASM_VERSION from Maven Central" >&2
-      exit 1
-    fi
+    curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors -o "$jar_file.tmp" \
+      "https://repo.maven.apache.org/maven2/org/ow2/asm/$artifact/$ASM_VERSION/$artifact-$ASM_VERSION.jar"
+    mv "$jar_file.tmp" "$jar_file"
   fi
 done
 ASM="$LIB_DIR/asm-$ASM_VERSION.jar"
