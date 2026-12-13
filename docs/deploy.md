@@ -151,6 +151,8 @@ metadata:
   namespace: lupa
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: lupa-server
@@ -161,26 +163,34 @@ spec:
     spec:
       containers:
         - name: lupa-server
-          image: uselupa/lupa-server:latest
-          # Alternatively build the jar first and use an image that copies build/lupa-server.jar
-          # into /home/lupa/server/lupa-server.jar, and sets JAVA_OPTS accordingly.
+          image: ghcr.io/uselupa/lupa-server:v0.40.0
           env:
             - name: LUPA_AGENT_KEY
               valueFrom:
                 secretKeyRef:
                   name: lupa-agent-key
                   key: key
-            - name: LUPA_USERS
-              value: "aysel:a-long-secret-token,murad:another-long-token:orders+billing,auditor:a-third-long-token:*:read"
           ports:
             - containerPort: 7400
+          livenessProbe:
+            httpGet:
+              path: /heal
+              port: 7400
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /heal
+              port: 7400
+            initialDelaySeconds: 5
+            periodSeconds: 10
           volumeMounts:
             - name: lupa-data
               mountPath: /home/lupa/data
       volumes:
         - name: lupa-data
-        persistentVolumeClaim:
-          claimName: lupa-data
+          persistentVolumeClaim:
+            claimName: lupa-data
 ---
 apiVersion: v1
 kind: Service
@@ -193,7 +203,7 @@ spec:
   ports:
     - name: http
       port: 7400
-      target: 7400
+      targetPort: 7400
   type: ClusterIP
 ```
 
@@ -201,22 +211,24 @@ The server is reachable at `lupa-server.lupa.svc.cluster.local:7400` from any po
 Agents are started with:
 
 ```bash
-java -javaagent:/opt/lupa/lupa-agent.jar=server=https://lupa-server.lupa.svc.cluster.local:7400,app=orders,stderr=off \
+java -javaagent:/opt/lupa/lupa-agent.jar=server=http://lupa-server.lupa.svc.cluster.local:7400,app=orders,stderr=off \
      -jar orders.jar
 ```
 
 or, if the application uses environment variables:
 
 ```
-LUPA_SERVER=https://lupa-server.lupa.svc.cluster.local:7400
+LUPA_SERVER=http://lupa-server.lupa.svc.cluster.local:7400
 LUPA_AGENT_KEY=<key-from-secret>
 ```
 
 Check connectivity with:
 
 ```bash
-curl https://lupa-server.lupa.svc.cluster.local:7400/health
+curl http://lupa-server.lupa.svc.cluster.local:7400/health
 ```
+
+Traffic from outside the cluster should go through an Ingress with TLS.
 
 ## Programs in Docker containers
 
