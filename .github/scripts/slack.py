@@ -1,16 +1,18 @@
-"""Shows issues and pull requests in Slack as cards that stay up to date. Run by .github/workflows/community.yml.
+"""Shows issues and pull requests in Slack as cards that stay up to date, and congratulates everyone on
+their first merged pull request. Run by .github/workflows/community.yml.
 
   slack.py FILE             posts and updates cards. FILE remembers which card belongs to which issue
   slack.py FILE --dry-run   prints the cards and changes nothing
 
 Needs SLACK_BOT_TOKEN, a bot token with chat:write, chat:write.public and chat:write.customize.
 Titles and texts are written by anyone on GitHub: everything goes through esc(), so nobody can ping the channel."""
-import json, os, re, sys, time, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.request
 
-from community import ORG, api
+from community import HOME, ORG, RAW, api, people, pulls
 
-ISSUES, PULLS = "#issues", "#pull-requests"
+ISSUES, PULLS, EVERYONE = "#issues", "#pull-requests", "#general"
 ART = f"https://raw.githubusercontent.com/{ORG}/lupa/main/docs/brand/slack"
+LOOK = "2"  # change it when the cards look different, and every card in Slack is drawn again
 MANY = 6  # more new issues than this in one go become one message, not a flood
 
 QUERY = """query($org:String!){organization(login:$org){repositories(first:30,privacy:PUBLIC){nodes{name
@@ -59,7 +61,7 @@ def layout(art, colour, top, item, foot, buttons):
               "accessory": {"type": "image", "image_url": f"{ART}/{art}.png", "alt_text": art}}, context(foot)]
     if buttons:
         blocks.append({"type": "actions", "elements": buttons})
-    return {"text": esc(item["title"]), "attachments": [{"color": colour, "fallback": esc(item["title"]), "blocks": blocks}]}
+    return {"text": "", "attachments": [{"color": colour, "fallback": esc(item["title"]), "blocks": blocks}]}
 
 
 def issue_card(repo, issue):
@@ -98,7 +100,28 @@ def digest(cards):
     blocks = [{"type": "section", "text": {"type": "mrkdwn", "text": f"*{len(cards)} new things to work on*\n" + "\n".join(lines)},
                "accessory": {"type": "image", "image_url": f"{ART}/idea.png", "alt_text": "idea"}},
               {"type": "actions", "elements": [button("Open the roadmap", f"https://github.com/orgs/{ORG}/projects/2", True)]}]
-    return {"text": f"{len(cards)} new things to work on", "attachments": [{"color": "#FF6B4A", "blocks": blocks}]}
+    return {"text": "", "attachments": [{"color": "#FF6B4A", "fallback": f"{len(cards)} new things to work on", "blocks": blocks}]}
+
+
+def congratulation(p):
+    words = f"{p['login']} is Lupa contributor #{p['number']}"
+    blocks = [{"type": "section", "text": {"type": "mrkdwn", "text": f":tada: *{esc(p['login'])}* is now *Lupa contributor #{p['number']}*\n"
+               f"First merged pull request: <{p['first']['url']}|{esc(p['first']['title'])}>"}},
+              {"type": "image", "image_url": f"{RAW}/cards/{p['login']}.png", "alt_text": words},
+              context("Say congratulations with a :clap:"),
+              {"type": "actions", "elements": [button("Be the next one", f"https://github.com/{HOME}#contributors", True)]}]
+    return {"text": "", "attachments": [{"color": "#FFC857", "fallback": words, "blocks": blocks}]}
+
+
+def online(url):
+    """Waits until a picture that was published a moment ago can be opened: Slack refuses a card without it."""
+    for _ in range(10):
+        try:
+            with urllib.request.urlopen(url, timeout=30):
+                return True
+        except urllib.error.HTTPError:
+            time.sleep(6)
+    return False
 
 
 def slack(method, **data):
@@ -140,7 +163,7 @@ def main(path, dry):
         todo += [(p, pull_card, "pull", PULLS) for p in repo["pullRequests"]["nodes"] if p["author"] and p["author"]["__typename"] == "User" and not p["isDraft"]]
         for item, draw, kind, channel in todo:
             key, (state, card) = f"{repo['name']}#{item['number']}", draw(repo["name"], item)
-            state += " | " + item["title"]
+            state += f" | {item['title']} | {LOOK}"
             old = known.get(key)
             if old is None:
                 if item["state"] != "OPEN" or (first and kind == "issue" and not state.startswith("free Good first issue")):
@@ -166,6 +189,12 @@ def main(path, dry):
     for _, key, state, channel, card, _ in fresh:
         known[key] = {"state": state, "at": send(channel, card)}
         save()
+    for p in people(pulls()):
+        key = "contributor " + p["login"]
+        if key not in known and (dry or online(f"{RAW}/cards/{p['login']}.png")):
+            known[key] = {"at": send(EVERYONE, congratulation(p))}
+            print("congratulated " + p["login"])
+            save()
     save()
     print(f"{len(fresh)} new cards")
 
