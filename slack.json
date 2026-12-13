@@ -1,4 +1,10 @@
 {
+ "contributor Subhadip-Paul2006": {
+  "at": [
+   "C0CSTH2DPS4",
+   "1797122166.050059"
+  ]
+ },
  "lupa#10": {
   "state": "free Ideaweb screen | Compare two runs side by side | 2"
  },
@@ -245,6 +251,30 @@
  },
  "lupa-server#29": {
   "state": "free Idea | A watch with 0 captures says \"Waiting\" or \"Ready\" and never says why | 2"
+ },
+ "lupa-server#30": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797122161.813849"
+  ],
+  "state": "free Idea | The capture view has two sets of previous/next controls that go in opposite directions | 2"
+ },
+ "lupa-server#31": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797122162.987479"
+  ],
+  "state": "free Idea | The \"1 running\" chip counts watches but opens a list of application instances | 2"
+ },
+ "lupa-server#32": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797122164.159889"
+  ],
+  "state": "free Idea | The \"went in\", \"skipped\" and \"lambda called\" tags on code lines are not explained | 2"
+ },
+ "lupa-server#33": {
+  "state": "closed | Web screen: clarity pass for a designer (tracking) | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
