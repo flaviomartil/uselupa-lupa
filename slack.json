@@ -1,259 +1,259 @@
 {
  "lupa#10": {
-  "state": "free Ideaweb screen | Compare two runs side by side"
+  "state": "free Ideaweb screen | Compare two runs side by side | 2"
  },
  "lupa#11": {
-  "state": "free Ideabuild and release | A launcher for Windows"
+  "state": "free Ideabuild and release | A launcher for Windows | 2"
  },
  "lupa#12": {
-  "state": "closed | Test the Java agent with Kotlin"
+  "state": "closed | Test the Java agent with Kotlin | 2"
  },
  "lupa#13": {
-  "state": "free Ideapython agent | Record requests in Python web apps"
+  "state": "free Ideapython agent | Record requests in Python web apps | 2"
  },
  "lupa#14": {
-  "state": "free Issue | Build and try the IntelliJ plugin against a current IDE"
+  "state": "free Issue | Build and try the IntelliJ plugin against a current IDE | 2"
  },
  "lupa#15": {
-  "state": "closed | Lines inside a lambda argument are shown as run when they did not run"
+  "state": "closed | Lines inside a lambda argument are shown as run when they did not run | 2"
  },
  "lupa#16": {
-  "state": "free Ideaweb screen | Show how a block run ended"
+  "state": "free Ideaweb screen | Show how a block run ended | 2"
  },
  "lupa#17": {
-  "state": "free Ideaweb screen | Branch badges for one-line if, loops, switch and ternary"
+  "state": "free Ideaweb screen | Branch badges for one-line if, loops, switch and ternary | 2"
  },
  "lupa#18": {
-  "state": "closed | A watch condition with an unknown variable never matches and gives no hint"
+  "state": "closed | A watch condition with an unknown variable never matches and gives no hint | 2"
  },
  "lupa#19": {
-  "state": "closed | Warn when the Spring Boot starter would fetch the agent over plain http from another machine"
+  "state": "closed | Warn when the Spring Boot starter would fetch the agent over plain http from another machine | 2"
  },
  "lupa#20": {
-  "state": "free Ideapython agent | Publish the Python agent on PyPI"
+  "state": "free Ideapython agent | Publish the Python agent on PyPI | 2"
  },
  "lupa#21": {
-  "state": "free Idea | Measure the cost of 1000 watches and a busy application"
+  "state": "free Idea | Measure the cost of 1000 watches and a busy application | 2"
  },
  "lupa#22": {
-  "state": "closed | Failed-login bookkeeping grows without limit"
+  "state": "closed | Failed-login bookkeeping grows without limit | 2"
  },
  "lupa#23": {
-  "state": "closed | The sign-in throttle is per name, so a stranger can keep a known account locked out"
+  "state": "closed | The sign-in throttle is per name, so a stranger can keep a known account locked out | 2"
  },
  "lupa#24": {
-  "state": "closed | The connect endpoint reads its request body without the size limit"
+  "state": "closed | The connect endpoint reads its request body without the size limit | 2"
  },
  "lupa#25": {
-  "state": "closed | People cannot change their own password"
+  "state": "closed | People cannot change their own password | 2"
  },
  "lupa#26": {
-  "state": "closed | Update the Spring versions that Dependabot flags in the starter"
+  "state": "closed | Update the Spring versions that Dependabot flags in the starter | 2"
  },
  "lupa#27": {
-  "state": "closed | Turn on code scanning (CodeQL) for Java, Python and JavaScript"
+  "state": "closed | Turn on code scanning (CodeQL) for Java, Python and JavaScript | 2"
  },
  "lupa#28": {
-  "state": "closed | Turn on secret scanning and push protection"
+  "state": "closed | Turn on secret scanning and push protection | 2"
  },
  "lupa#29": {
-  "state": "free Ideajava agent | The agent cannot load on Java 8 and 11"
+  "state": "free Ideajava agent | The agent cannot load on Java 8 and 11 | 2"
  },
  "lupa#30": {
-  "state": "free Ideajava agent | The Spring Boot starter supports Spring Boot 3 only"
+  "state": "free Ideajava agent | The Spring Boot starter supports Spring Boot 3 only | 2"
  },
  "lupa#31": {
-  "state": "free Ideapython agent | The Python agent needs Python 3.12 or newer"
+  "state": "free Ideapython agent | The Python agent needs Python 3.12 or newer | 2"
  },
  "lupa#32": {
-  "state": "free Ideabuild and release | Run the checks on macOS and Windows as well"
+  "state": "free Ideabuild and release | Run the checks on macOS and Windows as well | 2"
  },
  "lupa#33": {
   "at": [
    "C0CRVQY9VEF",
    "1797121467.716619"
   ],
-  "state": "free Good first issuebuild and release | Test more Java and Python versions in CI"
+  "state": "free Good first issuebuild and release | Test more Java and Python versions in CI | 2"
  },
  "lupa#34": {
-  "state": "free Ideaserver | Unit tests for the request log, masking settings, audit log and replay"
+  "state": "free Ideaserver | Unit tests for the request log, masking settings, audit log and replay | 2"
  },
  "lupa#35": {
-  "state": "free Ideaweb screen | Automated browser tests for the web screen"
+  "state": "free Ideaweb screen | Automated browser tests for the web screen | 2"
  },
  "lupa#36": {
-  "state": "closed | Unit tests for the Spring Boot starter"
+  "state": "closed | Unit tests for the Spring Boot starter | 2"
  },
  "lupa#37": {
   "at": [
    "C0CRVQY9VEF",
    "1797121469.063529"
   ],
-  "state": "free Good first issueweb screen | A dark theme for the web screen"
+  "state": "free Good first issueweb screen | A dark theme for the web screen | 2"
  },
  "lupa#38": {
-  "state": "taken Subhadip-Paul2006 | Review the web screen for accessibility"
+  "state": "taken Subhadip-Paul2006 | Review the web screen for accessibility | 2"
  },
  "lupa#39": {
-  "state": "closed | Add a troubleshooting page"
+  "state": "closed | Add a troubleshooting page | 2"
  },
  "lupa#40": {
   "at": [
    "C0CRVQY9VEF",
    "1797121470.428749"
   ],
-  "state": "free Good first issuepython agent | Guide and demo: try Lupa on a Flask app"
+  "state": "free Good first issuepython agent | Guide and demo: try Lupa on a Flask app | 2"
  },
  "lupa#41": {
-  "state": "free Guide | Guide: run the Lupa server on Kubernetes"
+  "state": "free Guide | Guide: run the Lupa server on Kubernetes | 2"
  },
  "lupa#42": {
-  "state": "free Ideabuild and release | Sign the release files and publish build provenance"
+  "state": "free Ideabuild and release | Sign the release files and publish build provenance | 2"
  },
  "lupa#43": {
-  "state": "free Ideabuild and release | Publish the server image for arm64 as well"
+  "state": "free Ideabuild and release | Publish the server image for arm64 as well | 2"
  },
  "lupa#44": {
-  "state": "closed | Add a HEALTHCHECK to the server image"
+  "state": "closed | Add a HEALTHCHECK to the server image | 2"
  },
  "lupa#45": {
-  "state": "free Ideaserver | Export Prometheus metrics from the server"
+  "state": "free Ideaserver | Export Prometheus metrics from the server | 2"
  },
  "lupa#46": {
-  "state": "free Ideaserver | Tell someone when a watch catches something"
+  "state": "free Ideaserver | Tell someone when a watch catches something | 2"
  },
  "lupa#47": {
-  "state": "closed | Install the lupa launcher with Homebrew"
+  "state": "closed | Install the lupa launcher with Homebrew | 2"
  },
  "lupa#48": {
-  "state": "free Ideajava agent | Hide the compiler's helper variables in Kotlin inline functions"
+  "state": "free Ideajava agent | Hide the compiler's helper variables in Kotlin inline functions | 2"
  },
  "lupa#49": {
-  "state": "merged | docs: add a troubleshooting guide"
+  "state": "merged | docs: add a troubleshooting guide | 2"
  },
  "lupa#50": {
-  "state": "merged | Install the Lupa launcher with Homebrew"
+  "state": "merged | Install the Lupa launcher with Homebrew | 2"
  },
  "lupa#51": {
-  "state": "free Issueserver | Sign-in lockout: count wrong passwords per client behind a reverse proxy"
+  "state": "free Issueserver | Sign-in lockout: count wrong passwords per client behind a reverse proxy | 2"
  },
  "lupa#52": {
-  "state": "closed | Release: open a pull request for the README and Homebrew update instead of leaving a branch"
+  "state": "closed | Release: open a pull request for the README and Homebrew update instead of leaving a branch | 2"
  },
  "lupa#53": {
-  "state": "free Ideabuild and release | Release: the Homebrew formula and README update waits for the Maven Central publish"
+  "state": "free Ideabuild and release | Release: the Homebrew formula and README update waits for the Maven Central publish | 2"
  },
  "lupa#6": {
-  "state": "closed | check-starter.sh fails on macOS because wc -l pads its output"
+  "state": "closed | check-starter.sh fails on macOS because wc -l pads its output | 2"
  },
  "lupa#7": {
-  "state": "closed | Show what a condition evaluated to on each run"
+  "state": "closed | Show what a condition evaluated to on each run | 2"
  },
  "lupa#8": {
-  "state": "closed | Guide: try Lupa on a FastAPI app"
+  "state": "closed | Guide: try Lupa on a FastAPI app | 2"
  },
  "lupa#9": {
-  "state": "closed | Guide: try Lupa on a Django app"
+  "state": "closed | Guide: try Lupa on a Django app | 2"
  },
  "lupa-agent-java#10": {
-  "state": "free Bug | A watch inside a method that is already running and never returns never captures"
+  "state": "free Bug | A watch inside a method that is already running and never returns never captures | 2"
  },
  "lupa-agent-java#7": {
-  "state": "taken ihakhverdiyev-dev | A line inside a finally block is not reported when the block runs after an exception"
+  "state": "taken ihakhverdiyev-dev | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
  "lupa-agent-java#8": {
-  "state": "free Ideajava agent | A captured variable of an anonymous class is not shown"
+  "state": "free Ideajava agent | A captured variable of an anonymous class is not shown | 2"
  },
  "lupa-agent-java#9": {
-  "state": "free Bugjava agent | Watches in a method close to the 64 KB limit stop capturing after a few hits"
+  "state": "free Bugjava agent | Watches in a method close to the 64 KB limit stop capturing after a few hits | 2"
  },
  "lupa-agent-python#3": {
-  "state": "free Ideapython agent | A lambda body is not marked as a lambda in the report"
+  "state": "free Ideapython agent | A lambda body is not marked as a lambda in the report | 2"
  },
  "lupa-server#10": {
-  "state": "free Bugserver | Reading events fills the audit log and memory without limit"
+  "state": "free Bugserver | Reading events fills the audit log and memory without limit | 2"
  },
  "lupa-server#11": {
   "at": [
    "C0CRVQY9VEF",
    "1797121473.141729"
   ],
-  "state": "free Good first issueserver | A user given with an empty application list sees no application"
+  "state": "free Good first issueserver | A user given with an empty application list sees no application | 2"
  },
  "lupa-server#12": {
   "at": [
    "C0CRVQY9VEF",
    "1797121474.491469"
   ],
-  "state": "free Good first issueserver | Names that differ only by letter case are different accounts"
+  "state": "free Good first issueserver | Names that differ only by letter case are different accounts | 2"
  },
  "lupa-server#13": {
-  "state": "free Ideaserver | No limit on the number of watches in an application"
+  "state": "free Ideaserver | No limit on the number of watches in an application | 2"
  },
  "lupa-server#14": {
-  "state": "free Bugweb screen | The top bar and page overflow on a phone-sized screen"
+  "state": "free Bugweb screen | The top bar and page overflow on a phone-sized screen | 2"
  },
  "lupa-server#15": {
   "at": [
    "C0CRVQY9VEF",
    "1797121475.866669"
   ],
-  "state": "free Good first issueweb screen | The link to Requests says \"in the last days\" without a number"
+  "state": "free Good first issueweb screen | The link to Requests says \"in the last days\" without a number | 2"
  },
  "lupa-server#16": {
-  "state": "free Ideaweb screen | Python applications are described with the word \"class\" although the list shows modules"
+  "state": "free Ideaweb screen | Python applications are described with the word \"class\" although the list shows modules | 2"
  },
  "lupa-server#17": {
   "at": [
    "C0CRVQY9VEF",
    "1797121477.228349"
   ],
-  "state": "free Good first issueweb screen | The \"1 running\" chip in the top bar is unclear"
+  "state": "free Good first issueweb screen | The \"1 running\" chip in the top bar is unclear | 2"
  },
  "lupa-server#18": {
-  "state": "taken ihakhverdiyev-dev | Class search finds nothing after the server restarts"
+  "state": "taken ihakhverdiyev-dev | Class search finds nothing after the server restarts | 2"
  },
  "lupa-server#19": {
-  "state": "free Ideaserver | The condition of a watch cannot call methods or use string methods"
+  "state": "free Ideaserver | The condition of a watch cannot call methods or use string methods | 2"
  },
  "lupa-server#20": {
-  "state": "free Bug | The Watch button is cut off when one of the last visible lines is selected"
+  "state": "free Bug | The Watch button is cut off when one of the last visible lines is selected | 2"
  },
  "lupa-server#21": {
-  "state": "free Idea | Buttons that a read-only user cannot use are disabled without saying why"
+  "state": "free Idea | Buttons that a read-only user cannot use are disabled without saying why | 2"
  },
  "lupa-server#22": {
-  "state": "free Idea | No \"Watch the whole method\" for a long method, and no word about why"
+  "state": "free Idea | No \"Watch the whole method\" for a long method, and no word about why | 2"
  },
  "lupa-server#23": {
-  "state": "free Bug | A read-only user can press Disconnect, confirm, and never see that it failed"
+  "state": "free Bug | A read-only user can press Disconnect, confirm, and never see that it failed | 2"
  },
  "lupa-server#24": {
-  "state": "free Idea | Read-only users are told to do things they cannot do, and the Connect page message goes in a circle"
+  "state": "free Idea | Read-only users are told to do things they cannot do, and the Connect page message goes in a circle | 2"
  },
  "lupa-server#25": {
-  "state": "free Bug | Watching a line that is already watched creates a second identical watch"
+  "state": "free Bug | Watching a line that is already watched creates a second identical watch | 2"
  },
  "lupa-server#26": {
-  "state": "closed | Watching a line that is already watched creates a second identical watch"
+  "state": "closed | Watching a line that is already watched creates a second identical watch | 2"
  },
  "lupa-server#27": {
-  "state": "free Idea | Requests screen: settings for different scopes sit in one block with three Save buttons"
+  "state": "free Idea | Requests screen: settings for different scopes sit in one block with three Save buttons | 2"
  },
  "lupa-server#28": {
-  "state": "free Idea | Nothing is masked on a new server and the screens never say so"
+  "state": "free Idea | Nothing is masked on a new server and the screens never say so | 2"
  },
  "lupa-server#29": {
-  "state": "free Idea | A watch with 0 captures says \"Waiting\" or \"Ready\" and never says why"
+  "state": "free Idea | A watch with 0 captures says \"Waiting\" or \"Ready\" and never says why | 2"
  },
  "lupa-server#8": {
-  "state": "merged | Add a health check to the server image"
+  "state": "merged | Add a health check to the server image | 2"
  },
  "lupa-server#9": {
   "at": [
    "C0CS037KBHU",
    "1797121471.772999"
   ],
-  "state": "open | Fix web keyboard accessibility, focus, and contrast"
+  "state": "open | Fix web keyboard accessibility, focus, and contrast | 2"
  }
 }
