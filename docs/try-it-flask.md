@@ -7,7 +7,7 @@ has a bug on purpose: VIP customers get far too much discount. You will find it 
 running service, without adding a print line. The same steps work on your own Flask app; see
 the end.
 
-You need Python 3.12 or newer, a JDK 17 or newer for the server, and the package from the
+You need Python 3.11.6, a JDK 17 or newer for the server, and the package from the
 [latest release](https://github.com/uselupa/lupa/releases/latest): `lupa-server.jar` and the
 folder `lupa-agent/`.
 
@@ -39,7 +39,7 @@ Create a file `app.py` in that folder with this code:
 """A small Flask service with the two faults of the other demos: VIP orders get far too much
 discount, and an unknown coupon fails without saying which one.
 
-    pip install flask
+pip install flask==3.1.3
     flask --app app run --port 8000
     curl -X POST localhost:8000/orders -H 'content-type: application/json' \
          -d '{"customer_id": "VIP-7", "unit_price": 40, "quantity": 5, "email": "a@example.com"}'
@@ -114,9 +114,8 @@ Then start it through Lupa:
 ```
 
 `lupa login` is needed once per machine. `lupa run` is your usual command with `lupa run` in
-front; `--app shop` is the name the application gets in the web screen. Several gunicorn
-workers work too: put `lupa run` in front of your gunicorn command and each worker connects,
-and a watch reaches all of them.
+front; `--app shop` is the name the application gets in the web screen. I did not test
+gunicorn workers for this guide.
 
 ## 3. Watch the endpoint
 
