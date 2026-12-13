@@ -165,7 +165,6 @@ spec:
         runAsUser: 999
         runAsGroup: 999
         fsGroup: 999
-        fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: lupa-server
           image: ghcr.io/uselupa/lupa-server:v0.40.0
