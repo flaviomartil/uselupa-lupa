@@ -222,20 +222,29 @@ The image runs as the non-root `lupa` user (uid and gid 999 in `v0.40.0`). A fre
 root, so the pod sets `fsGroup: 999`: the kubelet makes the data volume writable by that group before the
 server starts. One replica with `strategy: Recreate` keeps two pods from sharing the data folder.
 
-Agents are started with the agent key from the same Secret, as `key=...` in the javaagent option or through
-the `LUPA_AGENT_KEY` environment variable in the application's pod:
+Agents are started with the same agent key, as `key=...` in the javaagent option or through the
+`LUPA_AGENT_KEY` environment variable in the application's pod:
 
 ```bash
 java -javaagent:/opt/lupa/lupa-agent.jar=server=http://lupa-server.lupa.svc.cluster.local:7400,app=orders,key=<key-from-secret>,stderr=off \
      -jar orders.jar
 ```
 
-or, if the application uses environment variables:
+or, without changing the start command, in the container of the application's Deployment:
 
+```yaml
+env:
+  - name: LUPA_AGENT_KEY
+    valueFrom:
+      secretKeyRef:
+        name: lupa-agent-key
+        key: key
+  - name: JAVA_TOOL_OPTIONS
+    value: "-javaagent:/opt/lupa/lupa-agent.jar=server=http://lupa-server.lupa.svc.cluster.local:7400,app=orders,stderr=off"
 ```
-LUPA_SERVER=http://lupa-server.lupa.svc.cluster.local:7400
-LUPA_AGENT_KEY=<key-from-secret>
-```
+
+A pod can only read a Secret of its own namespace, so an application outside `lupa` needs a copy of
+`lupa-agent-key` in its namespace. In both cases `lupa-agent.jar` has to be in the application's container.
 
 Check connectivity with:
 
