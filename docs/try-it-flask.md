@@ -70,8 +70,8 @@ instead of an O.
 
 ## On your own Flask app
 
-Put `lupa run` in front of the command you already start it with (`flask --app app run`,
-`python app.py`, `gunicorn app:app`). Search for the module of your application instead of
+Put `lupa run` in front of the command you already start it with (`flask --app app run` or
+`python app.py`). Search for the module of your application instead of
 `app`. A watch stops after ten minutes or after 50 captures on a line, and removing it
 restores the original code.
 
