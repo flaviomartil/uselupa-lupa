@@ -111,6 +111,113 @@ audit entries in memory and serves those; older lines stay in the files.
 - High availability. One server process; agents keep retrying while it is down and lose nothing
   they are still holding in memory (the latest 200 events each).
 
+## 6. Kubernetes
+
+Deploy the server into a Kubernetes cluster with a Deployment, Service, PersistentVolumeClaim for the
+data folder, and a Secret for the agent key:
+
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lupa
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lupa-agent-key
+  namespace: lupa
+type: Opaque
+data:
+  key: <base64-encoded-agent-key>
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lupa-data
+  namespace: lupa
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lupa-server
+  namespace: lupa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lupa-server
+  template:
+    metadata:
+      labels:
+        app: lupa-server
+    spec:
+      containers:
+        - name: lupa-server
+          image: uselupa/lupa-server:latest
+          # Alternatively build the jar first and use an image that copies build/lupa-server.jar
+          # into /home/lupa/server/lupa-server.jar, and sets JAVA_OPTS accordingly.
+          env:
+            - name: LUPA_AGENT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: lupa-agent-key
+                  key: key
+            - name: LUPA_USERS
+              value: "aysel:a-long-secret-token,murad:another-long-token:orders+billing,auditor:a-third-long-token:*:read"
+          ports:
+            - containerPort: 7400
+          volumeMounts:
+            - name: lupa-data
+              mountPath: /home/lupa/data
+      volumes:
+        - name: lupa-data
+        persistentVolumeClaim:
+          claimName: lupa-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lupa-server
+  namespace: lupa
+spec:
+  selector:
+    app: lupa-server
+  ports:
+    - name: http
+      port: 7400
+      target: 7400
+  type: ClusterIP
+```
+
+The server is reachable at `lupa-server.lupa.svc.cluster.local:7400` from any pod in the `lupa` namespace.
+Agents are started with:
+
+```bash
+java -javaagent:/opt/lupa/lupa-agent.jar=server=https://lupa-server.lupa.svc.cluster.local:7400,app=orders,stderr=off \
+     -jar orders.jar
+```
+
+or, if the application uses environment variables:
+
+```
+LUPA_SERVER=https://lupa-server.lupa.svc.cluster.local:7400
+LUPA_AGENT_KEY=<key-from-secret>
+```
+
+Check connectivity with:
+
+```bash
+curl https://lupa-server.lupa.svc.cluster.local:7400/health
+```
+
 ## Programs in Docker containers
 
 A container has its own process numbers and its own files, so a program in one is not seen from
