@@ -142,7 +142,6 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClassName: standard
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -161,6 +160,12 @@ spec:
       labels:
         app: lupa-server
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: lupa-server
           image: ghcr.io/uselupa/lupa-server:v0.40.0
@@ -174,13 +179,13 @@ spec:
             - containerPort: 7400
           livenessProbe:
             httpGet:
-              path: /heal
+              path: /health
               port: 7400
             initialDelaySeconds: 5
             periodSeconds: 10
           readinessProbe:
             httpGet:
-              path: /heal
+              path: /health
               port: 7400
             initialDelaySeconds: 5
             periodSeconds: 10
@@ -207,11 +212,22 @@ spec:
   type: ClusterIP
 ```
 
-The server is reachable at `lupa-server.lupa.svc.cluster.local:7400` from any pod in the `lupa` namespace.
-Agents are started with:
+The server is reachable at `lupa-server.lupa.svc.cluster.local:7400` from any pod in the cluster, in any namespace.
+With this manifest the server speaks plain HTTP inside the cluster.
+
+No `LUPA_USERS` is set, so no tokens are in the Deployment. The first account is created in the web screen
+with the setup code the server prints when it starts with no account yet; read it with
+`kubectl logs -n lupa deployment/lupa-server`.
+
+The image runs as the non-root `lupa` user (uid and gid 999 in `v0.40.0`). A fresh volume is often owned by
+root, so the pod sets `fsGroup: 999`: the kubelet makes the data volume writable by that group before the
+server starts. One replica with `strategy: Recreate` keeps two pods from sharing the data folder.
+
+Agents are started with the agent key from the same Secret, as `key=...` in the javaagent option or through
+the `LUPA_AGENT_KEY` environment variable in the application's pod:
 
 ```bash
-java -javaagent:/opt/lupa/lupa-agent.jar=server=http://lupa-server.lupa.svc.cluster.local:7400,app=orders,stderr=off \
+java -javaagent:/opt/lupa/lupa-agent.jar=server=http://lupa-server.lupa.svc.cluster.local:7400,app=orders,key=<key-from-secret>,stderr=off \
      -jar orders.jar
 ```
 
@@ -228,7 +244,13 @@ Check connectivity with:
 curl http://lupa-server.lupa.svc.cluster.local:7400/health
 ```
 
-Traffic from outside the cluster should go through an Ingress with TLS.
+Traffic from outside the cluster should go through an Ingress with TLS: the Ingress terminates TLS and
+forwards plain HTTP to the Service. Agents outside the cluster cannot resolve the `.svc.cluster.local`
+name, so they use that Ingress address (`https://...`) instead; for a quick try,
+`kubectl port-forward -n lupa svc/lupa-server 7400:7400` and `http://127.0.0.1:7400` works too.
+
+`LUPA_DISCOVER` is not covered by this setup: it finds programs in other containers on a single Docker
+host, as below. In Kubernetes, start the agent in the application's own pod, as above.
 
 ## Programs in Docker containers
 
